@@ -12,8 +12,21 @@ Pytest:
 GitHub Actions chạy đủ 3 job `test` → `publish` → `smoke-test`:
 ![alt text](lab1_actions.png)
 
-Smoke test chạy image vừa push lên GHCR, gọi `/healthz` (không có VM nên thay bước deploy SSH bằng bước này):
+Smoke test chạy image vừa push lên GHCR, gọi `/healthz`:
 ![alt text](lab1_smoke.png)
+
+## Deploy lên VM Ubuntu (AWS EC2)
+
+Job `deploy` SSH vào EC2 (secrets `PROD_HOST`, `PROD_USER`, `SSH_KEY`), chạy `/opt/api/deploy.sh <sha>`: pull image theo SHA, chạy container mới, gọi `/healthz`, lỗi thì rollback về image cũ.
+
+Pipeline 4 job:
+![alt text](lab1_vm_actions.png)
+
+Log job `deploy`:
+![alt text](lab1_vm_deploy.png)
+
+Gọi API trên VM:
+![alt text](lab1_vm_healthz.png)
 
 # Lab02
 
