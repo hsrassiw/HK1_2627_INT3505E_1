@@ -56,3 +56,31 @@ Dashboard Grafana 4 panel RED:
 
 Gọi `/slow` liên tục, p95 > 1s nên alert `ApiP95High` chuyển Firing:
 ![alt text](lab3_alert.png)
+# Bài tập về nhà
+
+Bài 1 làm ở Lab01 (workflow `.github/workflows/ci.yml`, image tag theo git SHA), Bài 3 làm ở Lab03.
+
+## Bài 2
+
+Lấy code Buổi 6 (`btvn2/`: login JWT + CRUD orders), thêm 4 lớp: secrets từ env, Talisman, Flask-Limiter (login 5/phút theo IP, orders 10/phút theo user), validate input login.
+
+Thiếu secret trong env thì app không chạy:
+![alt text](btvn_no_secret.png)
+
+Chạy server:
+![alt text](btvn_server.png)
+
+Gọi bằng http bị chuyển sang https (302):
+![alt text](btvn_https.png)
+
+Login sai quá 5 lần/phút theo IP trả 429:
+![alt text](btvn_login_429.png)
+
+Login đúng trả 200, có security headers và `X-RateLimit-*`:
+![alt text](btvn_login.png)
+
+Input sai kiểu/độ dài trả 400:
+![alt text](btvn_validate.png)
+
+`/api/orders` quá 10 lần/phút theo user trả 429:
+![alt text](btvn_orders_429.png)
