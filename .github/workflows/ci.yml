@@ -1,0 +1,49 @@
+name: ci-cd
+on:
+  push:
+    branches: [main]
+    paths: ["api_session_10/**"]
+permissions: {contents: read, packages: write}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run: {working-directory: api_session_10}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -r requirements.txt
+      - run: pytest -q
+
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    defaults:
+      run: {working-directory: api_session_10}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - run: |
+          IMG=ghcr.io/hsrassiw/hk1_2627_int3505e_1:${{ github.sha }}
+          docker build -t "$IMG" .
+          docker push "$IMG"
+
+  smoke-test:
+    needs: publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - run: |
+          IMG=ghcr.io/hsrassiw/hk1_2627_int3505e_1:${{ github.sha }}
+          docker run -d -p 8000:8000 "$IMG"
+          sleep 3
+          curl -f http://localhost:8000/healthz
