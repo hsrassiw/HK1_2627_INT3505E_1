@@ -39,3 +39,20 @@ Token hợp lệ trả 201, có security headers và `X-RateLimit-*`:
 
 Gọi quá 10 lần/phút trả 429:
 ![alt text](lab2_429.png)
+
+# Lab03
+
+Chạy app + Prometheus + Grafana bằng Docker Compose:
+![alt text](lab3_up.png)
+
+`/metrics` do `prometheus_flask_exporter` sinh ra:
+![alt text](lab3_metrics.png)
+
+Prometheus scrape được app (UP):
+![alt text](lab3_targets.png)
+
+Dashboard Grafana 4 panel RED:
+![alt text](lab3_dashboard.png)
+
+Gọi `/slow` liên tục, p95 > 1s nên alert `ApiP95High` chuyển Firing:
+![alt text](lab3_alert.png)
