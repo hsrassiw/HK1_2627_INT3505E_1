@@ -47,3 +47,17 @@ jobs:
           docker run -d -p 8000:8000 "$IMG"
           sleep 3
           curl -f http://localhost:8000/healthz
+
+  deploy:
+    needs: publish
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.PROD_HOST }}
+          username: ${{ secrets.PROD_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          script: |
+            echo ${{ secrets.GITHUB_TOKEN }} | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+            /opt/api/deploy.sh ${{ github.sha }}
