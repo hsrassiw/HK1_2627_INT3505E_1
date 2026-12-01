@@ -14,3 +14,28 @@ GitHub Actions chạy đủ 3 job `test` → `publish` → `smoke-test`:
 
 Smoke test chạy image vừa push lên GHCR, gọi `/healthz` (không có VM nên thay bước deploy SSH bằng bước này):
 ![alt text](lab1_smoke.png)
+
+# Lab02
+
+Chạy local không có HTTPS và Redis nên gửi thêm header `X-Forwarded-Proto: https` (giả lập reverse proxy có TLS) và rate-limit lưu trong RAM.
+
+Thiếu secret trong env thì app không chạy:
+![alt text](lab2_no_secret.png)
+
+Chạy server:
+![alt text](lab2_server.png)
+
+Gọi bằng http bị chuyển sang https (302):
+![alt text](lab2_https.png)
+
+Thiếu token, token sai, token hết hạn đều trả 401:
+![alt text](lab2_401.png)
+
+Token hợp lệ trả 201, có security headers và `X-RateLimit-*`:
+![alt text](lab2_201.png)
+
+`name` rỗng trả 400:
+![alt text](lab2_400.png)
+
+Gọi quá 10 lần/phút trả 429:
+![alt text](lab2_429.png)
