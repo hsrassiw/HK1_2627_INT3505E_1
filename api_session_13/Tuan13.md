@@ -19,3 +19,8 @@ Gọi API qua SDK: `pricing`, `usage` trả JSON; tier sai trả 400 thì SDK b�
 
 `flaky_server.py` trả 503 hai lần rồi 200, SDK gửi lại sau 1s rồi 2s:
 ![alt text](lab2_retry.png)
+
+# Lab03
+
+Gọi 4 request rồi xem metrics, MAU không tính khách ẩn danh:
+![alt text](lab3_metrics.png)
