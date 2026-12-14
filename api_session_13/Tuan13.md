@@ -8,3 +8,14 @@
 
 Pytest 3 case:
 ![alt text](lab1_pytest.png)
+
+# Lab02
+
+SDK trong `sdk/uetshop_sdk/client.py`, cài bằng pip:
+![alt text](lab2_install.png)
+
+Gọi API qua SDK: `pricing`, `usage` trả JSON; tier sai trả 400 thì SDK báo `APIError` ngay, không gửi lại; server lỗi 503 thì SDK tự gửi lại:
+![alt text](lab2_demo.png)
+
+`flaky_server.py` trả 503 hai lần rồi 200, SDK gửi lại sau 1s rồi 2s:
+![alt text](lab2_retry.png)
