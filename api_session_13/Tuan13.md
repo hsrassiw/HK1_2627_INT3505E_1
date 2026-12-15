@@ -39,3 +39,7 @@ Pytest 18 case:
 
 Free key quá 5 req/phút trả 429, metrics admin:
 ![alt text](btvn_429.png)
+
+## Business plan
+
+[business_plan.pdf](business_plan.pdf): 4 trang, mô hình Freemium cho API đổi địa chỉ.
