@@ -24,3 +24,18 @@ Gọi API qua SDK: `pricing`, `usage` trả JSON; tier sai trả 400 thì SDK b�
 
 Gọi 4 request rồi xem metrics, MAU không tính khách ẩn danh:
 ![alt text](lab3_metrics.png)
+
+# Bài tập về nhà
+
+## Flask MVP
+
+Code trong [btvn/](btvn/), đổi địa chỉ cũ sang tỉnh, xã mới.
+
+Pytest 18 case:
+![alt text](btvn_pytest.png)
+
+Đổi xã, xã bị tách trả nhiều xã mới, xem theo id, thiếu key trả 401:
+![alt text](btvn_curl.png)
+
+Free key quá 5 req/phút trả 429, metrics admin:
+![alt text](btvn_429.png)
